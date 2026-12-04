@@ -282,6 +282,8 @@ export function createSchedulerCommand(deps: SchedulerDeps): Command {
 		notes: NOTES,
 		agent: 'safe',
 		autostart: true,
+		// Runs in the background service when one runs (host Command.service): one per container, shared by every window.
+		service: true,
 		subcommands,
 		async run([sub, ...rest], ctx) {
 			const first = ensureRunner(ctx);
