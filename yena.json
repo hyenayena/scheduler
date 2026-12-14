@@ -1,6 +1,6 @@
 {
 	"name": "scheduler",
-	"version": "0.7.1",
+	"version": "0.7.2",
 	"category": "system",
 	"description": "Runs yena actions on a schedule",
 	"runtime": "node",

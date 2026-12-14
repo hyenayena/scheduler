@@ -12,6 +12,8 @@ export type SchedulerDeps = {
 	zone?: () => string;
 	events?: EventBus;
 	runner?: (deps: Parameters<typeof createRunner>[0]) => Runner;
+	/** The module's reload (host onDispose): the runner of this copy stops and gives up the leader lock. */
+	onDispose?: (dispose: () => void) => void;
 };
 
 const WHEN = 'in <duration> | at <time> | every <duration> | daily <HH:MM> | cron <m> <h> <dom> <mon> <dow>';
@@ -143,6 +145,10 @@ export function createSchedulerCommand(deps: SchedulerDeps): Command {
 	let bridge: CommandBridge | undefined;
 	let notify: (text: string) => void = () => {};
 	let runner: Runner | undefined;
+	deps.onDispose?.(() => {
+		runner?.stop();
+		runner = undefined;
+	});
 
 	const ensureRunner = (ctx: CommandContext): boolean => {
 		if (ctx.commandBridge) bridge = ctx.commandBridge;
