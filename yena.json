@@ -1,7 +1,8 @@
 {
 	"name": "scheduler",
-	"version": "0.7.2",
+	"version": "0.7.3",
 	"category": "system",
+	"skill": "SKILL.md",
 	"description": "Runs yena actions on a schedule",
 	"runtime": "node",
 	"entry": "src/index.ts",
