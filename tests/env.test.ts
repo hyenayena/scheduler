@@ -5,7 +5,7 @@ import path from 'node:path';
 import {after, describe, it} from 'node:test';
 import type {Logger} from '../../../src/api.js';
 import {scriptEnv} from '../src/env.js';
-import {noopLog} from '../src/log.js';
+import {noopLog} from '../src/deps/host.js';
 import {createRunner, type RunSh} from '../src/runner.js';
 import {readRuns, updateJobs} from '../src/store.js';
 

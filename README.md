@@ -6,7 +6,7 @@ Runs yena console lines and shell scripts later or repeatedly, so you or an assi
 |---|---|
 | Category | `system` |
 | Commands | `scheduler` |
-| Skill | [SKILL.md](SKILL.md), how an assistant uses it |
+| Skill | [skills/scheduler/SKILL.md](skills/scheduler/SKILL.md), how an assistant uses it |
 | Depends on | `core`: its kit through `src/deps/core.ts`, and its command bridge (`ctx.commandBridge`); without the bridge only `sh` jobs run |
 | Data | `<YENA_DATA>/scheduler` |
 | Not exported | `runner.lock` (a process lock); `jobs.json` and `runs.jsonl` are exported |

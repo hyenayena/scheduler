@@ -31,7 +31,9 @@ export const runSh: RunSh = (script, {cwd, timeoutMs}) =>
 			timedOut = true;
 			try {
 				process.kill(-child.pid!, 'SIGKILL');
-			} catch {}
+			} catch {
+				// quiet: the process is gone
+			}
 		}, timeoutMs);
 		timer.unref();
 		child.on('error', err => {
@@ -96,7 +98,9 @@ export function createLeaderLock(dataDir: string): {acquire(): boolean; release(
 			try {
 				const other = JSON.parse(readFileSync(file, 'utf8')) as Holder;
 				if (other.pid === process.pid) rmSync(file, {force: true});
-			} catch {}
+			} catch {
+				// quiet: no lock left to remove
+			}
 		},
 		held: () => held,
 	};
@@ -135,7 +139,9 @@ export function createRunner(deps: RunnerDeps): Runner {
 	const report = (job: Job, state: ActivityReport['state']): void => {
 		try {
 			deps.activity?.(activityOf(job, state));
-		} catch {}
+		} catch (err) {
+			deps.log.debug('job activity not shown', {err});
+		}
 	};
 
 	const settle = (job: Job, at: number, ms: number, status: RunStatus, rawNote: string | undefined, rawOutput: string | undefined, pause?: boolean) => {

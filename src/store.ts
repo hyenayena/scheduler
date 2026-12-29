@@ -1,8 +1,8 @@
-import {randomBytes} from 'node:crypto';
-import {appendFileSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync} from 'node:fs';
+import {appendFileSync, lstatSync, mkdirSync, readFileSync, renameSync} from 'node:fs';
 import path from 'node:path';
 import {canonicalTimeZone} from './deps/core.js';
 import type {Schedule} from './schedule.js';
+import {writeFileAtomicSync} from './deps/host.js';
 
 export type JobAction = {kind: 'cmd'; line: string} | {kind: 'sh'; script: string};
 
@@ -38,18 +38,6 @@ const OUTPUT_KEEP = 2000;
 
 export const jobsFile = (dataDir: string): string => path.join(dataDir, 'jobs.json');
 export const runsFile = (dataDir: string): string => path.join(dataDir, 'runs.jsonl');
-
-function writeAtomic(file: string, data: string): void {
-	mkdirSync(path.dirname(file), {recursive: true, mode: 0o700});
-	const tmp = `${file}.${process.pid}.${randomBytes(6).toString('hex')}.tmp`;
-	try {
-		writeFileSync(tmp, data, {flag: 'wx', mode: 0o600});
-		renameSync(tmp, file);
-	} catch (err) {
-		rmSync(tmp, {force: true});
-		throw err;
-	}
-}
 
 function readText(file: string): string | undefined {
 	try {
@@ -124,7 +112,7 @@ export function updateJobs<T>(dataDir: string, change: (state: JobsState) => T):
 	const state = readJobs(dataDir);
 	const out = change(state);
 	const file: JobsFile = {v: 1, nextId: state.nextId, jobs: state.jobs, ...(state.zone !== undefined && {zone: state.zone})};
-	writeAtomic(jobsFile(dataDir), JSON.stringify(file, null, '\t') + '\n');
+	writeFileAtomicSync(jobsFile(dataDir), JSON.stringify(file, null, '\t') + '\n');
 	return out;
 }
 
@@ -133,7 +121,7 @@ export function appendRun(dataDir: string, run: RunRecord): void {
 	mkdirSync(dataDir, {recursive: true, mode: 0o700});
 	appendFileSync(runsFile(dataDir), JSON.stringify(record) + '\n', {mode: 0o600});
 	const lines = (readText(runsFile(dataDir)) ?? '').split('\n').filter(Boolean);
-	if (lines.length > LOG_KEEP * 2) writeAtomic(runsFile(dataDir), lines.slice(-LOG_KEEP).join('\n') + '\n');
+	if (lines.length > LOG_KEEP * 2) writeFileAtomicSync(runsFile(dataDir), lines.slice(-LOG_KEEP).join('\n') + '\n');
 }
 
 export function readRuns(dataDir: string, id?: number, limit = 20): RunRecord[] {
