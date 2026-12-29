@@ -6,7 +6,7 @@ import {after, describe, it} from 'node:test';
 import type {CommandBridge, CommandContext, CommandInfo, StyledBlock, StyledCell, StyledSpan} from '../../../src/api.js';
 import type {EventBus} from '../../../src/api.js';
 import {createSchedulerCommand} from '../src/commands.js';
-import {noopLog} from '../src/log.js';
+import {noopLog} from '../src/deps/host.js';
 import plugin from '../src/index.js';
 import type {Runner} from '../src/runner.js';
 import {formatTime} from '../src/schedule.js';

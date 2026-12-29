@@ -1,11 +1,12 @@
 {
 	"name": "scheduler",
-	"version": "0.7.3",
+	"version": "0.7.5",
 	"category": "system",
-	"skill": "SKILL.md",
+	"skills": ["skills/scheduler/SKILL.md"],
 	"description": "Runs yena actions on a schedule",
 	"runtime": "node",
 	"entry": "src/index.ts",
+	"host": "^0.11.7",
 	"export": {"deny": ["runner.lock"]},
 	"dependencies": {
 		"core": {

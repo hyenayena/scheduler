@@ -6,7 +6,7 @@ import {after, describe, it} from 'node:test';
 import type {CommandBridge, CommandRunRequest, CommandRunResult} from '../../../src/api.js';
 import type {ActivityReport} from '../src/deps/core.js';
 import {systemTimeZone} from '../src/deps/core.js';
-import {noopLog} from '../src/log.js';
+import {noopLog} from '../src/deps/host.js';
 import {createLeaderLock, createRunner, runSh, type RunSh} from '../src/runner.js';
 import {type Job, readJobs, readRuns, updateJobs} from '../src/store.js';
 

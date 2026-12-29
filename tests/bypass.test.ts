@@ -6,7 +6,7 @@ import {after, describe, it} from 'node:test';
 import type {CommandBridge, CommandContext, CommandInfo, CommandRunRequest} from '../../../src/api.js';
 import {createSchedulerCommand} from '../src/commands.js';
 import plugin from '../src/index.js';
-import {noopLog} from '../src/log.js';
+import {noopLog} from '../src/deps/host.js';
 import {createRunner} from '../src/runner.js';
 import {readJobs, updateJobs} from '../src/store.js';
 

@@ -1,6 +1,7 @@
 ---
 name: scheduler
 description: Run a yena console line later or on a schedule (in 2h, daily 09:00, cron) with the scheduler console command, and look at scheduled jobs and their results. Use when the user wants something done later or repeatedly, or asks what is scheduled or why a job did not run.
+commands: scheduler
 ---
 
 # Scheduler
